@@ -10,6 +10,7 @@ A static website with a biography, publications, topic filters, news, service, a
 - `styles.css`: colors, typography, and responsive layout.
 - `script.js`: publication filters, paper summaries, theme switching, and background effects.
 - `theme.js`: restores the saved Day/Night choice before the stylesheet loads.
+- `about/index.html` and `about.html`: redirect earlier About links to the homepage, with a meta-refresh fallback when JavaScript is disabled.
 - `assets/`: portrait, cursor, and retained artwork.
 - `fonts/`: locally hosted Source Sans 3 and Silkscreen, with their license files.
 
