@@ -95,7 +95,7 @@ The Simple Icons CC0 license is included in `assets/SimpleIcons-LICENSE.txt`.
 
 ## Current profile photograph
 
-`assets/jiaxin-song.jpg` comes from the user-provided photograph `WechatIMG1215.jpg`. The square original is exported as a 512px JPEG for the website, displayed at 136px on desktop and 80px on mobile with the existing thin border. The page uses the alt text Portrait of Jiaxin Song and removes the sample caption. The circular CSS frame retains the 136px/80px sizes and fits the original square image with object-fit: contain. The image uses its original framing without scale or offset; only the circular mask shapes its perimeter. The crop is controlled by layout CSS; the photograph asset is retained for later adjustments.
+`assets/jiaxin-song.jpg` comes from the user-provided photograph `WechatIMG1215.jpg`. The square original is exported as a 512px JPEG for the website, displayed at 136px on desktop, 80px on tablets, and 160px on phones up to 600px wide with the existing thin border. On phones, the portrait occupies its own row above the name and affiliation. The page uses the alt text Portrait of Jiaxin Song and removes the sample caption. The circular CSS frame fits the original square image with object-fit: contain. The image uses its original framing without scale or offset; only the circular mask shapes its perimeter. The crop is controlled by layout CSS; the photograph asset is retained for later adjustments.
 
 ## Archived temporary portrait sample
 

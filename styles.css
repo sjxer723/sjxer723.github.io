@@ -203,6 +203,13 @@ footer a:hover { color: var(--accent); text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+@media (max-width: 600px) {
+  .identity { display: block; }
+  .profile-photo { width: 160px; margin: 0 0 20px; }
+  .identity > .home-link { display: block; }
+  .identity > .affiliation { margin-top: 12px; }
+}
+
 @media (max-width: 480px) {
   .research-filters { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); column-gap: 24px; }
   .research-filters button { justify-self: start; align-self: stretch; }
