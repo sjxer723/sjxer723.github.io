@@ -224,9 +224,12 @@ footer a:hover { color: var(--accent); text-decoration: underline; }
   .hotbar a { min-height: 44px; padding: 8px 0; }
   .hotbar a::before { left: 0; top: auto; bottom: 3px; width: 24px; height: 2px; transform: none; }
   .about .contact { overflow-wrap: anywhere; }
-  .paper { grid-template-columns: 1fr; gap: 6px; }
-  .paper-venue { margin: 0; }
-  .paper-links { margin-top: 8px; }
+  .paper { grid-template-columns: 1fr; gap: 0; }
+  .paper-body { display: contents; }
+  .paper h3 { order: 0; margin-bottom: 4px; }
+  .paper-venue { order: 1; margin: 0 0 4px; }
+  .paper .authors { order: 2; }
+  .paper-links { order: 3; margin-top: 8px; }
   .service-list > div { grid-template-columns: 1fr; gap: 5px; }
   .news-list li { grid-template-columns: 1fr; gap: 5px; }
   .experience-list li { grid-template-columns: 1fr; gap: 6px; }
