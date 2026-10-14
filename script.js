@@ -28,7 +28,7 @@ const colorTheme = (() => {
 })();
 
 const filters = document.querySelectorAll("[data-filter]");
-const papers = document.querySelectorAll(".paper");
+const papers = document.querySelectorAll("#publication-list .paper");
 
 function showTopic(button) {
   const isAll = button.dataset.filter === "all";
@@ -50,21 +50,65 @@ function showTopic(button) {
 
 filters.forEach(button => button.addEventListener("click", event => showTopic(event.currentTarget)));
 
-// Mark the section being read in the navigation hotbar.
+// Full publications and Experience have their own views.
 (() => {
+  const content = document.getElementById("main");
+  const separateViews = new Set(["publications", "experience"]);
+  const pageSections = Array.from(content.children).filter(child => child.tagName === "SECTION");
+  const footer = content.querySelector("footer");
+  const skipLink = document.querySelector(".skip-link");
   const sections = Array.from(document.querySelectorAll('.hotbar a[href^="#"]'))
     .map(link => ({ link, section: document.querySelector(link.getAttribute("href")) }))
     .filter(item => item.section);
   let frame = 0;
+  let homeScroll = 0;
+
+  function showView(hash) {
+    const target = document.getElementById(hash.slice(1));
+    const sectionId = target?.closest("section")?.id;
+    const view = separateViews.has(sectionId) ? sectionId : "home";
+    const previous = content.dataset.view || "home";
+    if (view !== "home" && previous === "home") homeScroll = window.scrollY;
+    content.dataset.view = view;
+    pageSections.forEach(section => {
+      section.hidden = view === "home" ? separateViews.has(section.id) : section.id !== view;
+    });
+    footer.hidden = view !== "home";
+    skipLink.setAttribute("href", view === "home" ? "#main" : `#${view}`);
+    const revealPaper = target?.matches("#publication-list .paper[hidden]");
+    if (revealPaper) {
+      showTopic(document.querySelector('[data-filter="all"]'));
+    }
+    schedule();
+    return view !== previous || revealPaper;
+  }
+
+  function followHistory() {
+    if (!showView(location.hash)) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ block: "start" });
+    else window.scrollTo({ top: homeScroll, behavior: "instant" });
+  }
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a[href]");
+    const hash = link?.getAttribute("href");
+    if (hash?.startsWith("#")) showView(hash);
+  });
+  window.addEventListener("hashchange", followHistory);
 
   function update() {
     frame = 0;
     const readingLine = Math.min(160, window.innerHeight * .3);
-    let current;
-    sections.forEach(item => {
+    const visibleSections = sections.filter(item => !item.section.hidden);
+    let current = separateViews.has(content.dataset.view)
+      ? sections.find(item => item.section.id === (content.dataset.view === "publications" ? "research" : content.dataset.view))?.link
+      : undefined;
+    visibleSections.forEach(item => {
       if (item.section.getBoundingClientRect().top <= readingLine) current = item.link;
     });
-    const last = sections[sections.length - 1];
+    const last = visibleSections[visibleSections.length - 1];
     if (last && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4 && last.section.getBoundingClientRect().top < window.innerHeight) {
       current = last.link;
     }
@@ -82,7 +126,7 @@ filters.forEach(button => button.addEventListener("click", event => showTopic(ev
   window.addEventListener("resize", schedule);
   window.addEventListener("load", schedule);
   if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.getElementById("main"));
-  schedule();
+  showView(location.hash);
 })();
 
 // A short, stepped recoil, with optional device vibration on real clicks.

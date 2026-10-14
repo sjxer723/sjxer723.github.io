@@ -97,6 +97,16 @@ The Simple Icons CC0 license is included in `assets/SimpleIcons-LICENSE.txt`.
 
 `assets/jiaxin-song.jpg` comes from the user-provided photograph `WechatIMG1215.jpg`. The square original is exported as a 512px JPEG for the website, displayed at 136px on desktop, 80px on tablets, and 160px on phones up to 600px wide with the existing thin border. On phones, the portrait occupies its own row above the name and affiliation. The page uses the alt text Portrait of Jiaxin Song and removes the sample caption. The circular CSS frame fits the original square image with object-fit: contain. The image uses its original framing without scale or offset; only the circular mask shapes its perimeter. The crop is controlled by layout CSS; the photograph asset is retained for later adjustments.
 
+## Experience institution logos
+
+The Experience section uses local image assets in `assets/experience/`. They identify Amazon, MIT, and UC Santa Barbara alongside the corresponding internship or research visit.
+
+- `amazon.svg`: the transparent 2024 wordmark from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amazon_2024.svg), checked against the [Amazon Press Center logo](https://press.aboutamazon.com/logos?p=4). `amazon-night.svg` uses the same paths with white lettering and the original orange smile for the dark background.
+- `mit.svg`: the current logo path from the stylesheet of the [MIT Brand Guide](https://brand.mit.edu/logos-marks/mit-logo). The original black mark appears in day mode; CSS displays the white version in night mode without changing its geometry.
+- `ucsb-square.png`: the original 800 × 800 navy-and-white UCSB square avatar, provided through the [UC Santa Barbara brand resources](https://brand.ucsb.edu/social-media/resources) and [public avatar download folder](https://ucsb.box.com/v/visual-identity-sm-avatar). The source filename is `ucsb-profile-avatar-linkedin@2x.png`. It is displayed at 64px with its original colors, square shape, and full framing in both themes. The earlier `ucsb-seal.gif` from the [university seal page](https://brand.ucsb.edu/visual-identity/university-marks/seal) and `ucsb.svg` from the [primary wordmark page](https://brand.ucsb.edu/visual-identity/university-marks/primary-wordmark) are retained but no longer displayed.
+
+The logos link to their institutions' websites. Accessible link labels identify the destination; decorative image alt text is empty because the institution name is already displayed beside each logo. No generated logo artwork is used.
+
 ## Archived temporary portrait sample
 
 `assets/portrait-sample.jpg` is a fictional sample headshot created with the built-in ImageGen tool for layout review. It is not a portrait of Jiaxin Song. The generated square PNG was exported as a 512px JPEG for the website; the original remains in the ImageGen output directory. This sample is no longer referenced by the page; it is retained with its generation prompt for the design history.

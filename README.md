@@ -2,11 +2,15 @@
 
 Personal research homepage: **[sjxer723.github.io](https://sjxer723.github.io/)**.
 
-A static website with a biography, publications, topic filters, news, service, and contact links. Built with HTML, CSS, and JavaScript, with no build step or external runtime dependencies.
+A static website with a biography, publications, topic filters, news, experience, service, and contact links. Built with HTML, CSS, and JavaScript, with no build step or external runtime dependencies.
+
+The homepage presents five user-selected publications at `#research`. The sidebar’s Publication link leads to this section, and its “View all publications” link opens Full publications (`#publications`) as a separate view. Experience (`#experience`) also opens separately, keeping the profile and navigation visible while showing only the requested section in the content area. News, Publication, Service, and the name link return to the homepage. Browser history and direct links preserve the selected view, and links to individual papers open the full list. Without JavaScript, all sections remain available through ordinary anchor links.
+
+The canonical paper records are in `#publication-list`. The selected cards are static copies with unique `selected-publication-*` IDs and `data-publication-id` pointing to the canonical entry. Keep both versions in sync when updating a selected paper. Topic filters apply only to the full publication list.
 
 ## Editing
 
-- `index.html`: biography, papers, news, service, and profile links.
+- `index.html`: biography, papers, news, experience, service, and profile links.
 - `styles.css`: colors, typography, and responsive layout.
 - `script.js`: publication filters, paper summaries, theme switching, and background effects.
 - `theme.js`: restores the saved Day/Night choice before the stylesheet loads.
