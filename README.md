@@ -16,7 +16,7 @@ The canonical paper records are in `#publication-list`. The selected cards are s
 - `theme.js`: restores the saved Day/Night choice before the stylesheet loads.
 - `about/index.html` and `about.html`: redirect earlier About links to the homepage, with a meta-refresh fallback when JavaScript is disabled.
 - `assets/`: portrait, cursor, and retained artwork.
-- `fonts/`: locally hosted Source Sans 3 and Silkscreen, with their license files.
+- `fonts/`: locally hosted fonts and licenses. The site uses Archivo Narrow for body text and Silkscreen for headings.
 
 The top-right sun/moon button switches directly between Day and Night and remembers the choice. Night uses navy, cyan, and sky blue; Day uses white, charcoal, and teal. Theme changes preserve the selected topic and open paper summaries. The terminal remains disabled.
 
