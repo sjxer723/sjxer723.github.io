@@ -149,23 +149,41 @@ h2 { font: var(--weight-title) var(--font-heading)/1.5 var(--serif); color: var(
 .news-org-aws { --org-color: #f90; }
 .news-org-mit { --org-color: #a31f34; }
 .news-org {
+  display: inline-grid;
+  grid-template-areas: "logo name";
+  align-items: baseline;
+  column-gap: 3px;
+  isolation: isolate;
+  padding-inline: 4px;
   color: inherit;
-  background: color-mix(in srgb, var(--org-color) 9%, transparent);
-  border-bottom: 2px solid color-mix(in srgb, var(--org-color) 30%, transparent);
-  border-radius: 4px;
-  padding: 1px 5px;
   white-space: nowrap;
   text-decoration: none;
 }
-:root[data-theme="day"] .news-org {
+.news-org span { grid-area: name; }
+.news-org img { grid-area: logo; width: .85em; object-fit: contain; }
+.news-org img, .news-org::before { height: .66em; height: 1cap; }
+/* Keep the top at cap height and leave 1px between the baseline and the border. */
+.news-org::before {
+  content: "";
+  grid-area: 1 / 1 / 2 / -1;
+  box-sizing: content-box;
+  padding-bottom: 1px;
+  transform: translateY(2px);
+  margin-inline: -4px;
+  z-index: -1;
+  background: color-mix(in srgb, var(--org-color) 9%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--org-color) 30%, transparent);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--org-color) 20%, transparent);
+}
+:root[data-theme="day"] .news-org::before {
   background: color-mix(in srgb, var(--org-color) 6%, transparent);
   border-color: color-mix(in srgb, var(--org-color) 22%, transparent);
 }
-.news-org:hover, .news-org:focus-visible {
-  color: inherit;
-  box-shadow: 0 0 6px color-mix(in srgb, var(--org-color) 34%, transparent);
+.news-org:hover, .news-org:focus-visible { color: inherit; }
+.news-org:hover::before, .news-org:focus-visible::before {
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--org-color) 26%, transparent);
 }
-.news-org img { width: .95em; height: .95em; object-fit: contain; margin-inline-end: 3px; vertical-align: -.1em; }
 .news-org-mit img { filter: invert(1); }
 :root[data-theme="day"] .news-org-mit img { filter: none; }
 .experience-list { list-style: none; margin: 20px 0 0; padding: 0; }
