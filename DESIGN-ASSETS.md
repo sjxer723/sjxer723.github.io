@@ -99,9 +99,10 @@ The Simple Icons CC0 license is included in `assets/SimpleIcons-LICENSE.txt`.
 
 ## Experience institution logos
 
-The Experience section uses local image assets in `assets/experience/`. They identify Amazon, MIT, and UC Santa Barbara alongside the corresponding internship or research visit.
+The Experience section uses local image assets in `assets/experience/` for AWS, MIT, and UC Santa Barbara. News reuses the AWS and MIT marks inline.
 
-- `amazon.svg`: the transparent 2024 wordmark from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amazon_2024.svg), checked against the [Amazon Press Center logo](https://press.aboutamazon.com/logos?p=4). `amazon-night.svg` uses the same paths with white lettering and the original orange smile for the dark background.
+- `aws.svg` uses the wordmark and orange smile from the [AWS homepage](https://aws.amazon.com/). The lettering switches to white in night mode.
+- The earlier Amazon wordmarks, `amazon.svg` and `amazon-night.svg`, are retained from the previous design. The 2024 wordmark came from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amazon_2024.svg) and was checked against the [Amazon Press Center logo](https://press.aboutamazon.com/logos?p=4).
 - `mit.svg`: the current logo path from the stylesheet of the [MIT Brand Guide](https://brand.mit.edu/logos-marks/mit-logo). The original black mark appears in day mode; CSS displays the white version in night mode without changing its geometry.
 - `ucsb-square.png`: the original 800 × 800 navy-and-white UCSB square avatar, provided through the [UC Santa Barbara brand resources](https://brand.ucsb.edu/social-media/resources) and [public avatar download folder](https://ucsb.box.com/v/visual-identity-sm-avatar). The source filename is `ucsb-profile-avatar-linkedin@2x.png`. It is displayed at 64px with its original colors, square shape, and full framing in both themes. The earlier `ucsb-seal.gif` from the [university seal page](https://brand.ucsb.edu/visual-identity/university-marks/seal) and `ucsb.svg` from the [primary wordmark page](https://brand.ucsb.edu/visual-identity/university-marks/primary-wordmark) are retained but no longer displayed.
 

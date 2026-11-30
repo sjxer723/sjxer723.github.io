@@ -106,7 +106,7 @@ h1 { margin: 0; font: var(--weight-title) 2rem/1.35 var(--serif); overflow-wrap:
 .about p { margin: 0 0 14px; text-wrap: balance; }
 .about .background-bio { text-wrap: pretty; }
 .about .phrase { display: inline-block; max-width: 100%; }
-.about .contact { margin-bottom: 0; color: var(--muted); }
+.about p:last-child { margin-bottom: 0; }
 h2 { font: var(--weight-title) var(--font-heading)/1.5 var(--serif); color: var(--text); margin: 0; overflow-wrap: anywhere; }
 #news-title, #research-title, #publications-title, #experience-title, #service-title { display: flex; align-items: center; gap: 12px; }
 #news-title::before, #research-title::before, #publications-title::before, #experience-title::before, #service-title::before { content: ""; flex: 0 0 6px; height: 6px; background: var(--accent); box-shadow: 3px -3px 0 var(--accent); }
@@ -146,6 +146,28 @@ h2 { font: var(--weight-title) var(--font-heading)/1.5 var(--serif); color: var(
 .news-list li:last-child { margin-bottom: 0; }
 .news-list time { font-size: var(--font-paper-small); font-weight: var(--weight-small); color: var(--muted); padding-top: 3px; }
 .news-list p { font-size: var(--font-body); line-height: 1.5; margin: 0; }
+.news-org-aws { --org-color: #f90; }
+.news-org-mit { --org-color: #a31f34; }
+.news-org {
+  color: inherit;
+  background: color-mix(in srgb, var(--org-color) 9%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--org-color) 30%, transparent);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+:root[data-theme="day"] .news-org {
+  background: color-mix(in srgb, var(--org-color) 6%, transparent);
+  border-color: color-mix(in srgb, var(--org-color) 22%, transparent);
+}
+.news-org:hover, .news-org:focus-visible {
+  color: inherit;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--org-color) 34%, transparent);
+}
+.news-org img { width: .95em; height: .95em; object-fit: contain; margin-inline-end: 3px; vertical-align: -.1em; }
+.news-org-mit img { filter: invert(1); }
+:root[data-theme="day"] .news-org-mit img { filter: none; }
 .experience-list { list-style: none; margin: 20px 0 0; padding: 0; }
 .experience-list li { --experience-heading-height: 44px; position: relative; display: grid; grid-template-columns: var(--meta-column) minmax(0, 1fr); column-gap: var(--meta-gap); padding-bottom: 28px; }
 .experience-list li.experience-ucsb { --experience-heading-height: 64px; }
@@ -160,13 +182,10 @@ h2 { font: var(--weight-title) var(--font-heading)/1.5 var(--serif); color: var(
 .experience-details h3 { min-width: 0; margin: 0; font-size: var(--font-paper-title); font-weight: var(--weight-title); line-height: 1.35; }
 .experience-logo { display: grid; place-items: center; flex: 0 0 144px; width: 144px; min-height: 44px; text-decoration: none; }
 .experience-logo img { display: block; max-width: 100%; height: auto; filter: brightness(0) invert(1); }
-.experience-logo-amazon img { width: 100px; filter: none; }
+.experience-logo-aws img { width: 64px; filter: none; }
 .experience-logo-mit img { width: 64px; }
 .experience-logo-ucsb img { width: 64px; height: 64px; object-fit: contain; border-radius: 0; filter: none; }
-.experience-logo .logo-day { display: none; }
 :root[data-theme="day"] .experience-logo img { filter: none; }
-:root[data-theme="day"] .experience-logo .logo-night { display: none; }
-:root[data-theme="day"] .experience-logo .logo-day { display: block; }
 .experience-role { margin: 0; color: var(--muted); font-size: var(--font-paper-small); font-weight: var(--weight-small); line-height: 1.5; }
 .experience-description { margin: 6px 0 0; font-size: var(--font-body); line-height: 1.5; }
 .service-list { margin: 18px 0 0; }
@@ -214,7 +233,6 @@ footer a:hover { color: var(--accent); text-decoration: underline; }
   .hotbar { flex-direction: row; flex-wrap: wrap; gap: 8px 24px; max-width: none; margin-top: 16px; }
   .hotbar a { min-height: 44px; padding: 8px 0; }
   .hotbar a::before { left: 0; top: auto; bottom: 3px; width: 24px; height: 2px; transform: none; }
-  .about .contact { overflow-wrap: anywhere; }
   .paper { grid-template-columns: 1fr; gap: 0; }
   .paper-body { display: contents; }
   .paper h3 { order: 0; margin-bottom: 4px; }
