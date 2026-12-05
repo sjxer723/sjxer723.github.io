@@ -104,8 +104,6 @@ h1 { margin: 0; font: var(--weight-title) 2rem/1.35 var(--serif); overflow-wrap:
 .content[data-view="publications"] .publications, .content[data-view="experience"] .experience { margin-top: 0; }
 .about { max-width: 80ch; }
 .about p { margin: 0 0 14px; }
-.about .background-bio { text-wrap: pretty; }
-.about .phrase { display: inline-block; max-width: 100%; }
 .about p:last-child { margin-bottom: 0; }
 h2 { font: var(--weight-title) var(--font-heading)/1.5 var(--serif); color: var(--text); margin: 0; overflow-wrap: anywhere; }
 #news-title, #research-title, #publications-title, #experience-title, #service-title { display: flex; align-items: center; gap: 12px; }
