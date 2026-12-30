@@ -1,0 +1,33 @@
+---
+layout: writing
+---
+<article>
+  <header class="post-heading">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="post-deck">{{ page.description | escape }}</p>{% endif %}
+    <dl class="post-byline">
+      <div>
+        {% if page.path contains '_drafts/' %}
+        <dt>Status</dt>
+        <dd>Draft</dd>
+        {% else %}
+        <dt>Author</dt>
+        <dd>{{ page.author | default: site.title | escape }}</dd>
+        {% endif %}
+      </div>
+      <div>
+        <dt>Date</dt>
+        <dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></dd>
+      </div>
+    </dl>
+  </header>
+  <div class="post-reading">
+    <nav class="post-contents" aria-label="Contents" hidden>
+      <span class="contents-label" aria-hidden="true">Contents</span>
+      <ul></ul>
+    </nav>
+    <div class="post-body">
+      {{ content }}
+    </div>
+  </div>
+</article>

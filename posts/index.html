@@ -1,0 +1,26 @@
+---
+layout: writing
+title: Posts
+---
+<h1 class="archive-title">Posts</h1>
+{% if site.posts.size > 0 %}
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in years %}
+  <section class="archive-year" aria-labelledby="year-{{ year.name }}">
+    <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+    <ul class="post-list">
+      {% for post in year.items %}
+      <li>
+        <div>
+          <h3><a href="{{ post.url | relative_url | escape }}">{{ post.title | escape }}</a></h3>
+          {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+        </div>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+{% else %}
+<p class="posts-empty">No posts yet.</p>
+{% endif %}

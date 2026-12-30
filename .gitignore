@@ -1,3 +1,8 @@
 /research-site/
 .DS_Store
 *.log
+/_site/
+/.bundle/
+/vendor/bundle/
+/.jekyll-cache/
+/.jekyll-metadata

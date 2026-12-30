@@ -1,0 +1,19 @@
+title: Jiaxin Song
+url: https://www.jiaxinsong.com
+timezone: America/Los_Angeles
+permalink: /posts/:year/:month/:day/:title/
+future: false
+theme: null
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - research-site/
+  - README.md
+  - DESIGN-ASSETS.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

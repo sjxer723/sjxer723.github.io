@@ -1,32 +1,5 @@
 "use strict";
 
-// Theme changes leave the current papers and summaries alone.
-const colorTheme = (() => {
-  const root = document.documentElement;
-  const control = document.querySelector(".theme-toggle");
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
-    const label = `Switch to ${theme === "day" ? "night" : "day"} theme`;
-    control.setAttribute("aria-label", label);
-    control.title = label;
-    themeColor.content = getComputedStyle(root).getPropertyValue("--background").trim();
-  }
-
-  function setTheme(theme) {
-    if (theme !== "day" && theme !== "night") return;
-    applyTheme(theme);
-    try { localStorage.setItem("jiaxin-theme-mode", theme); } catch {}
-  }
-  control.addEventListener("click", () => {
-    setTheme(root.dataset.theme === "day" ? "night" : "day");
-  });
-  applyTheme(root.dataset.theme === "day" ? "day" : "night");
-  control.hidden = false;
-  return { set: setTheme, get: () => root.dataset.theme };
-})();
-
 const filters = document.querySelectorAll("[data-filter]");
 const papers = document.querySelectorAll("#publication-list .paper");
 
