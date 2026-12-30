@@ -40,7 +40,7 @@ The page displays the title from the header. An optional `description` appears b
 
 On any article, select **Export PDF**, then **Save as PDF** in the browser’s print dialog. The A4 reading layout uses the current article, including its figures, code highlighting, and links.
 
-Keep work in progress in `_drafts/`. The [example post](_posts/2026-11-30-odd-numbers.md) shows the Markdown format. To publish a draft, move it to `_posts/` and give it a dated filename. Commit the Markdown file and any images, then push to `main`. GitHub Pages creates its HTML page and lists it under **Posts**, newest first.
+Keep work in progress in `_drafts/`. The [example post](_posts/2026-11-30-how-llms-write-loop-invariants.md) shows the Markdown format. To publish a draft, move it to `_posts/` and give it a dated filename. Commit the Markdown file and any images, then push to `main`. GitHub Pages creates its HTML page and lists it under **Posts**, newest first.
 
 ## Local preview
 
